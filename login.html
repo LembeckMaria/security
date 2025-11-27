@@ -28,7 +28,7 @@
         }
         .logo-sia {
             font-size: 1.5rem;
-            color: #0d6efd; 
+            color: #1a4356; /* Usando cor mais escura para combinar com a paleta */
             font-weight: bold;
         }
         .toggle-tab {
@@ -48,9 +48,18 @@
         }
         .toggle-tab .btn.active {
             background-color: #ffffff;
-            border-bottom: 3px solid #0d6efd;
+            border-bottom: 3px solid #1a4356;
             font-weight: bold;
-            color: #0d6efd;
+            color: #1a4356;
+        }
+        /* Corrigir o botão 'Entrar' para a cor padrão do projeto (azul escuro) */
+        .btn-primary {
+            background-color: #1a4356 !important;
+            border-color: #1a4356 !important;
+        }
+        .btn-primary:hover {
+            background-color: #0e2a35 !important;
+            border-color: #0e2a35 !important;
         }
     </style>
 </head>
@@ -59,7 +68,7 @@
     <div class="login-card">
         
         <div class="text-center mt-3">
-            <i class="fas fa-shield-alt" style="font-size: 3rem; color: #0d6efd;"></i>
+            <i class="fas fa-shield-alt" style="font-size: 3rem; color: #1a4356;"></i>
             <h1 class="logo-sia mt-2">SIA</h1>
             <h5 class="mb-4 text-secondary" style="font-size: 0.9rem;">Security Industrial Assistant</h5>
         </div>
@@ -74,11 +83,11 @@
         <form id="login-form">
             <div class="mb-3">
                 <label for="username" class="form-label">E-mail</label>
-                <input type="email" class="form-control" id="username" required value="admin@sia.com">
+                <input type="email" class="form-control" id="username" required value="admin@sia.com" placeholder="seu@email.com"> 
             </div>
             <div class="mb-4">
                 <label for="password" class="form-label">Senha</label>
-                <input type="password" class="form-control" id="password" required value="123">
+                <input type="password" class="form-control" id="password" required value="123" placeholder="********">
             </div>
             
             <div class="d-grid">

@@ -28,12 +28,32 @@ function logout() {
 
 // Inicializa no dashboard-view ao carregar a página
 document.addEventListener('DOMContentLoaded', () => {
-    // Garante que a primeira tela a aparecer seja o dashboard-view
-    // Note: Esta função será chamada apenas se o usuário acessar diretamente o dashboard.html
-    // A navegação principal virá do index.html (Login).
-    const dashboardView = document.getElementById('dashboard-view');
-    if (dashboardView && dashboardView.classList.contains('view-active')) {
-        // Se estiver no dashboard, inicializa a navegação SPA
-        switchView('dashboard-view');
+    // Garante que a tela principal esteja ativa ao carregar o dashboard
+    switchView('dashboard-view');
+    
+    // Simula a função de envio de dados de teste (Apenas para feedback visual)
+    const form = document.getElementById('manual-data-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Dados de teste enviados com sucesso (Simulado)!');
+        });
+    }
+    
+    // Simula o carregamento de cenários (Apenas para feedback visual)
+    document.querySelectorAll('.scenario-card .btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const scenarioName = this.closest('.scenario-card').querySelector('h5').textContent;
+            alert(`Cenário "${scenarioName}" carregado (Simulado).`);
+        });
+    });
+    
+    // Simula o salvamento de configurações
+    const configForm = document.getElementById('config-view').querySelector('.d-grid .btn-lg');
+    if (configForm) {
+        configForm.addEventListener('click', function(e) {
+             e.preventDefault();
+             alert('Configurações salvas com sucesso (Simulado)!');
+        });
     }
 });

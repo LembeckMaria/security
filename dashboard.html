@@ -26,7 +26,7 @@
                             <i class="fas fa-cog"></i> Config
                         </button>
                         <button class="btn btn-dark" onclick="switchView('alerts-view')">
-                            <i class="fas fa-bell"></i> Alertas <span id="alert-count" class="badge text-bg-danger">3</span>
+                            <i class="fas fa-bell"></i> Alertas <span id="alert-count" class="badge text-bg-danger">4</span>
                         </button>
                         
                         <button class="btn btn-outline-light ms-3" onclick="logout()">
@@ -38,12 +38,12 @@
 
             <div class="container mt-4">
                 
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h3>Status do Sistema</h3>
-                    <div class="d-flex align-items-center">
-                        <span class="me-2 text-secondary">Monitoramento em tempo real - SIA Box 01</span>
-                        <span id="system-status" class="badge bg-success">NORMAL</span>
+                <div class="status-card p-3 mb-4 rounded shadow-sm d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3>Status do Sistema</h3>
+                        <p class="mb-0 text-secondary">Monitoramento em tempo real - SIA Box 01</p>
                     </div>
+                    <span id="system-status" class="badge bg-success p-2">NORMAL</span> 
                 </div>
 
                 <div class="row g-4">
@@ -51,10 +51,13 @@
                     <div class="col-md-4">
                         <div id="card-temp" class="sensor-card bg-light-green">
                             <p class="card-title">Temperatura</p>
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="sensor-icon-box" style="color:green; background-color: #418d4c48; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-thermometer-half"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-between">
                                 <h2 id="sensor-temp-value">24.9</h2>
                                 <span class="unit-icon">°C</span>
-                                <i class="fas fa-thermometer-half sensor-icon" style="font-size: 28px;"></i>
                             </div>
                             <div class="progress mt-2"><div id="sensor-temp-progress" class="progress-bar bg-success" style="width: 45%;"></div></div>
                             <span id="sensor-temp-status" class="status-badge status-normal">Normal</span>
@@ -64,10 +67,13 @@
                     <div class="col-md-4">
                         <div id="card-gas" class="sensor-card bg-light-green">
                             <p class="card-title">Gás Combustível</p>
-                            <div class="d-flex justify-content-between align-items-center" >
+                            <div class="sensor-icon-box"  style="color:rgb(44, 66, 44); background-color: #418d4c48; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-wind"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-between">
                                 <h2 id="sensor-gas-value">159</h2>
                                 <span class="unit-icon">ppm</span>
-                                <i class="fas fa-wind sensor-icon" style="font-size: 28px;"></i>
                             </div>
                             <div class="progress mt-2"><div id="sensor-gas-progress" class="progress-bar bg-success" style="width: 30%;"></div></div>
                             <span id="sensor-gas-status" class="status-badge status-normal">Normal</span>
@@ -77,9 +83,12 @@
                     <div class="col-md-4">
                         <div id="card-flame" class="sensor-card bg-light-orange">
                             <p class="card-title">Detector de Chama</p>
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="sensor-icon-box" style="color:rgb(122, 81, 27); background-color: #eeb05248; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-fire"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-start">
                                 <h2 id="sensor-flame-value">NORMAL</h2>
-                                <i class="fas fa-fire sensor-icon text-warning" style="font-size: 28px;"></i>
                             </div>
                             <div class="progress mt-2"><div id="sensor-flame-progress" class="progress-bar bg-warning" style="width: 70%;"></div></div>
                             <span id="sensor-flame-status" class="status-badge status-medium">Médio</span>
@@ -87,25 +96,15 @@
                     </div>
 
                     <div class="col-md-4">
-                        <div id="card-distance" class="sensor-card bg-light-red">
-                            <p class="card-title">Distância</p>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <h2 id="sensor-distance-value">43</h2>
-                                <span class="unit-icon">cm</span>
-                                <i class="fas fa-wave-square sensor-icon text-danger" style="font-size: 28px;"></i>
-                            </div>
-                            <div class="progress mt-2"><div id="sensor-distance-progress" class="progress-bar bg-danger" style="width: 90%;"></div></div>
-                            <span id="sensor-distance-status" class="status-badge status-high">Alto</span>
-                        </div>
-                    </div>
-                    
-                    <div class="col-md-4">
                         <div id="card-vibration" class="sensor-card bg-light-green">
                             <p class="card-title">Vibração</p>
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="sensor-icon-box"  style="color:green; background-color: #418d4c48; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-water"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-start">
                                 <h2 id="sensor-vibration-value">9</h2>
                                 <span class="unit-icon">Hz</span>
-                                <i class="fas fa-water sensor-icon" style="font-size: 28px;"></i>
                             </div>
                             <div class="progress mt-2"><div id="sensor-vibration-progress" class="progress-bar bg-success" style="width: 15%;"></div></div>
                             <span id="sensor-vibration-status" class="status-badge status-normal">Normal</span>
@@ -115,12 +114,31 @@
                     <div class="col-md-4">
                         <div id="card-movement" class="sensor-card bg-light-orange">
                             <p class="card-title">Movimento</p>
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="sensor-icon-box"  style="color:rgb(122, 81, 27); background-color: #eeb05248; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-chart-line"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-start">
                                 <h2 id="sensor-movement-value">NENHUM</h2>
-                                <i class="fas fa-chart-line sensor-icon text-warning" style="font-size: 28px;"></i>
                             </div>
                             <div class="progress mt-2"><div id="sensor-movement-progress" class="progress-bar bg-warning" style="width: 50%;"></div></div>
                             <span id="sensor-movement-status" class="status-badge status-medium">Médio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div id="card-distance" class="sensor-card bg-light-red">
+                            <p class="card-title">Distância</p>
+                            <div class="sensor-icon-box" style="color:rgb(122, 27, 27); background-color: #ee525248; border-radius: 30px; width: 30px; height: 25px; align-items: center; display: flex; justify-content: center;"> 
+                                <i class="fas fa-wave-square"></i> 
+                            </div>
+                            
+                            <div class="d-flex align-items-end justify-content-start">
+                                <h2 id="sensor-distance-value">43</h2>
+                                <span class="unit-icon">cm</span>
+                            </div>
+                            <div class="progress mt-2"><div id="sensor-distance-progress" class="progress-bar bg-danger" style="width: 90%;"></div></div>
+                            <span id="sensor-distance-status" class="status-badge status-high">Alto</span>
                         </div>
                     </div>
                 </div> 
@@ -153,59 +171,84 @@
                 </div>
             </div>
         </div>
-
+        
         <div id="test-view" class="view-hidden">
             <header class="navbar navbar-dark bg-dark">
                 <div class="container-fluid">
                     <button class="btn btn-dark" onclick="switchView('dashboard-view')"><i class="fas fa-arrow-left"></i> Voltar</button>
-                    <span class="navbar-brand mb-0 h1 ms-3">Teste de Sensores <small class="text-secondary">Simular envio de dados</small></span>
+                    <span class="navbar-brand mb-0 h1 ms-3">Teste de Sensores</span>
                 </div>
             </header>
             <div class="container mt-4">
-                <h2>Simulação Manual de Dados</h2>
-                <p class="text-muted">Use este formulário para enviar valores de teste em tempo real para o Dashboard.</p>
-                
-                <form id="manual-data-form" class="row g-3 card p-4 shadow-sm">
-                    <div class="col-md-4">
-                        <label for="test-temp" class="form-label">Temperatura (°C)</label>
-                        <input type="number" id="test-temp" class="form-control" value="25.0" step="0.1">
-                    </div>
-                    <div class="col-md-4">
-                        <label for="test-gas" class="form-label">Gás (ppm)</label>
-                        <input type="number" id="test-gas" class="form-control" value="150">
-                    </div>
-                    <div class="col-md-4">
-                        <label for="test-flame" class="form-label">Chama</label>
-                        <select id="test-flame" class="form-select">
-                            <option value="NORMAL" selected>NORMAL</option>
-                            <option value="ATENCAO">ATENÇÃO</option>
-                            <option value="CRITICO">CRÍTICO</option>
-                        </select>
-                    </div>
-                    <div class="col-12 mt-4">
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar Dados de Teste</button>
-                    </div>
-                </form>
-                
-                <h2 class="mt-5">Cenários Pré-Definidos</h2>
-                <p class="text-muted">Clique para simular condições críticas rapidamente.</p>
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="scenario-card bg-light-red">
-                            <div>
-                                <h5>Cenário: Falha Crítica</h5>
-                                <p class="scenario-details">Temperatura alta (60°C), Gás alto (500 ppm), Chama CRÍTICO.</p>
+                        <h2>Envio Manual</h2>
+                        <form id="manual-data-form" class="card p-4 shadow-sm">
+                            <div class="mb-3">
+                                <label for="test-temp" class="form-label">Temperatura (°C)</label>
+                                <input type="number" id="test-temp" class="form-control" value="24.5" step="0.1">
                             </div>
-                            <button class="btn btn-danger">Aplicar</button>
-                        </div>
+                            <div class="mb-3">
+                                <label for="test-gas" class="form-label">Gás (ppm)</label>
+                                <input type="number" id="test-gas" class="form-control" value="180">
+                            </div>
+                            <div class="mb-3">
+                                <label for="test-flame" class="form-label">Chama (0=Não, 1=Sim)</label>
+                                <input type="number" id="test-flame" class="form-control" value="0">
+                            </div>
+                            <div class="mb-3">
+                                <label for="test-movement" class="form-label">Movimento (0=Não, 1=Sim)</label>
+                                <input type="number" id="test-movement" class="form-control" value="0">
+                            </div>
+                            <div class="mb-3">
+                                <label for="test-vibration" class="form-label">Vibração (Hz)</label>
+                                <input type="number" id="test-vibration" class="form-control" value="12">
+                            </div>
+                            <div class="mb-4">
+                                <label for="test-distance" class="form-label">Distância (cm)</label>
+                                <input type="number" id="test-distance" class="form-control" value="45">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary d-block w-100">
+                                <i class="fas fa-paper-plane"></i> Enviar Dados
+                            </button>
+                        </form>
                     </div>
+
                     <div class="col-md-6">
-                        <div class="scenario-card bg-light-orange">
+                        <h2>Cenários Pré-Definidos</h2>
+                        <p class="text-muted">Teste rapidamente diferentes situações</p>
+
+                        <div class="card p-3 mb-3 bg-light-green scenario-card">
                             <div>
-                                <h5>Cenário: Alerta de Atenção</h5>
-                                <p class="scenario-details">Temperatura média (35°C), Gás médio (300 ppm), Chama NORMAL.</p>
+                                <h5>Normal</h5>
+                                <p class="scenario-details mb-0">Temp: 24,5°C | Gás: 180ppm | Chama: Não | Vibração: 12Hz</p>
                             </div>
-                            <button class="btn btn-warning">Aplicar</button>
+                            <button class="btn btn-sm btn-success">Carregar Cenário</button>
+                        </div>
+
+                        <div class="card p-3 mb-3 bg-light-orange scenario-card">
+                            <div>
+                                <h5>Atenção</h5>
+                                <p class="scenario-details mb-0">Temp: 32°C | Gás: 270ppm | Chama: Não | Vibração: 35Hz</p>
+                            </div>
+                            <button class="btn btn-sm btn-warning text-dark">Carregar Cenário</button>
+                        </div>
+                        
+                        <div class="card p-3 mb-3 bg-light-orange scenario-card">
+                            <div>
+                                <h5>Alto</h5>
+                                <p class="scenario-details mb-0">Temp: 45°C | Gás: 380ppm | Chama: Não | Vibração: 60Hz</p>
+                            </div>
+                            <button class="btn btn-sm btn-warning text-dark">Carregar Cenário</button>
+                        </div>
+
+                        <div class="card p-3 mb-3 bg-light-red scenario-card">
+                            <div>
+                                <h5>Crítico - Incêndio</h5>
+                                <p class="scenario-details mb-0">Temp: 55°C | Gás: 520ppm | Chama: Sim | Vibração: 88Hz</p>
+                            </div>
+                            <button class="btn btn-sm btn-danger">Carregar Cenário</button>
                         </div>
                     </div>
                 </div>
@@ -216,44 +259,96 @@
             <header class="navbar navbar-dark bg-dark">
                 <div class="container-fluid">
                     <button class="btn btn-dark" onclick="switchView('dashboard-view')"><i class="fas fa-arrow-left"></i> Voltar</button>
-                    <span class="navbar-brand mb-0 h1 ms-3">Configurações <small class="text-secondary">Limites e parâmetros dos sensores</small></span>
+                    <span class="navbar-brand mb-0 h1 ms-3">Configurações </span>
                 </div>
             </header>
             <div class="container mt-4">
-                <h2>Limites de Alerta dos Sensores</h2>
-                <form id="config-form" class="card p-4 shadow-sm">
-                    <p class="text-muted">Defina os valores que acionam os alertas de Atenção e Crítico.</p>
+                <div class="row g-4">
                     
-                    <div class="mb-3 row">
-                        <label class="col-sm-3 col-form-label">Temperatura (°C)</label>
-                        <div class="col-sm-4">
-                            <input type="number" class="form-control" placeholder="Atenção (> 35°C)">
-                        </div>
-                        <div class="col-sm-5">
-                            <input type="number" class="form-control" placeholder="Crítico (> 50°C)">
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm h-100">
+                            <h4><i class="fas fa-thermometer-half me-2 text-danger"></i> Temperatura (°C)</h4>
+                            <div class="mb-3">
+                                <label for="temp-baixo" class="form-label">Limite Baixo</label>
+                                <input type="number" id="temp-baixo" class="form-control" value="20">
+                            </div>
+                            <div class="mb-3">
+                                <label for="temp-medio" class="form-label">Limite Médio</label>
+                                <input type="number" id="temp-medio" class="form-control" value="30">
+                            </div>
+                            <div class="mb-3">
+                                <label for="temp-alto" class="form-label">Limite Alto</label>
+                                <input type="number" id="temp-alto" class="form-control" value="40">
+                            </div>
+                            <div class="mb-3">
+                                <label for="temp-critico" class="form-label">Limite Crítico</label>
+                                <input type="number" id="temp-critico" class="form-control" value="50">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mb-3 row">
-                        <label class="col-sm-3 col-form-label">Gás Combustível (ppm)</label>
-                        <div class="col-sm-4">
-                            <input type="number" class="form-control" placeholder="Atenção (> 250 ppm)">
-                        </div>
-                        <div class="col-sm-5">
-                            <input type="number" class="form-control" placeholder="Crítico (> 400 ppm)">
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm h-100">
+                            <h4><i class="fas fa-wind me-2 text-warning"></i> Gás Combustível (ppm)</h4>
+                            <div class="mb-3">
+                                <label for="gas-baixo" class="form-label">Limite Baixo</label>
+                                <input type="number" id="gas-baixo" class="form-control" value="150">
+                            </div>
+                            <div class="mb-3">
+                                <label for="gas-medio" class="form-label">Limite Médio</label>
+                                <input type="number" id="gas-medio" class="form-control" value="250">
+                            </div>
+                            <div class="mb-3">
+                                <label for="gas-alto" class="form-label">Limite Alto</label>
+                                <input type="number" id="gas-alto" class="form-control" value="350">
+                            </div>
+                            <div class="mb-3">
+                                <label for="gas-critico" class="form-label">Limite Crítico</label>
+                                <input type="number" id="gas-critico" class="form-control" value="500">
+                            </div>
                         </div>
                     </div>
                     
-                    <h4 class="mt-4">Configurações da IA Híbrida</h4>
-                    <div class="form-check form-switch mb-3">
-                        <input class="form-check-input" type="checkbox" id="ia-preditiva" checked>
-                        <label class="form-check-label" for="ia-preditiva">Ativar Análise Preditiva de Falhas</label>
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm h-100">
+                            <h4><i class="fas fa-water me-2 text-info"></i> Vibração (Hz)</h4>
+                            <div class="mb-3">
+                                <label for="vib-baixo" class="form-label">Limite Baixo</label>
+                                <input type="number" id="vib-baixo" class="form-control" value="20">
+                            </div>
+                            <div class="mb-3">
+                                <label for="vib-medio" class="form-label">Limite Médio</label>
+                                <input type="number" id="vib-medio" class="form-control" value="40">
+                            </div>
+                            <div class="mb-3">
+                                <label for="vib-alto" class="form-label">Limite Alto</label>
+                                <input type="number" id="vib-alto" class="form-control" value="60">
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="d-grid mt-4">
-                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Salvar Configurações</button>
+                    <div class="col-md-6">
+                        <div class="card p-4 shadow-sm h-100">
+                            <h4><i class="fas fa-microchip me-2 text-primary"></i> Parâmetros IA</h4>
+                            <div class="mb-3">
+                                <label for="ia-zscore" class="form-label">Z-Score Threshold</label>
+                                <input type="number" id="ia-zscore" class="form-control" value="2,8">
+                                <div class="form-text">Desvio padrão para detecção de anomalias (padrão: 2.8)</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="ia-janela" class="form-label">Tamanho da Janela</label>
+                                <input type="number" id="ia-janela" class="form-control" value="10">
+                                <div class="form-text">Número de amostras para análise (padrão: 10)</div>
+                            </div>
+                        </div>
                     </div>
-                </form>
+                </div>
+
+                <div class="d-grid mt-4 mb-5">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-save"></i> Salvar Configurações
+                    </button>
+                </div>
             </div>
         </div>
         
@@ -261,37 +356,24 @@
             <header class="navbar navbar-dark bg-dark">
                 <div class="container-fluid">
                     <button class="btn btn-dark" onclick="switchView('dashboard-view')"><i class="fas fa-arrow-left"></i> Voltar</button>
-                    <span class="navbar-brand mb-0 h1 ms-3">Histórico de Alertas <small class="text-secondary">Todos os alertas lidos</small></span>
+                    <span class="navbar-brand mb-0 h1 ms-3">Histórico de Alertas </span>
                 </div>
             </header>
             <div class="container mt-4">
-                <h2>Registro Completo de Eventos</h2>
-                <div id="alert-history-full" class="card shadow-sm p-3 mt-3">
-                    <p class="text-muted">Este é um histórico estendido (copiado da dashboard).</p>
-                    <div class="alert-item alert-critical">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span class="alert-level">CRÍTICO</span>
-                        <span class="alert-date">27/11/2025, 08:22:57</span>
-                        <p class="alert-message">Chama detectada no setor 8 - Ação imediata necessária</p>
+                <div class="card p-3 shadow-sm mb-4">
+                    <div class="d-flex justify-content-start">
+                        <button class="btn btn-dark me-2"><i class="fas fa-filter"></i> Todos</button>
+                        <button class="btn btn-outline-secondary me-2">Não Lidos (0)</button>
+                        <button class="btn btn-outline-secondary me-2">Crítico</button>
+                        <button class="btn btn-outline-secondary me-2">Alto</button>
+                        <button class="btn btn-outline-secondary">Atenção</button>
                     </div>
-                    <div class="alert-item alert-high">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span class="alert-level">ALTO</span>
-                        <span class="alert-date">27/11/2025, 08:12:57</span>
-                        <p class="alert-message">Temperatura elevada: 45°C - Tendência de aumento detectada</p>
-                    </div>
-                    <div class="alert-item alert-attention">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span class="alert-level">ATENÇÃO</span>
-                        <span class="alert-date">27/11/2025, 07:57:57</span>
-                        <p class="alert-message">Vibração anormal: padrão irregular na esteira transportadora</p>
-                    </div>
-                    <div class="alert-item alert-forecast">
-                        <i class="fas fa-info-circle"></i>
-                        <span class="alert-level">PREVISÃO</span>
-                        <span class="alert-date">27/11/2025, 07:42:57</span>
-                        <p class="alert-message">IA detectou possível falha em equipamento nas próximas 2 horas</p>
-                    </div>
+                </div>
+                
+                <div id="alert-history-full" class="card shadow-sm p-5 mt-3 text-center">
+                    <i class="fas fa-shield-alt text-success" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Nenhum alerta encontrado</h4>
+                    <p class="text-muted">O sistema está operando normalmente</p>
                 </div>
             </div>
         </div>
